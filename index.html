@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Diocèses de Suisse – Bistümer der Schweiz</title>
+<title>Quel évêque nommer au Canon ? – Welcher Bischof wird im Kanon genannt?</title>
 <meta name="claude:search" content="Interactive map of the Catholic dioceses of Switzerland, in French and German. Type a place or postcode, or tap the map, and the page shows the diocese, its coat of arms and the bishop in charge. Cards below list every diocese and territorial abbey.">
 <style>
 :root{color-scheme:light;--ink:#2b1d16;--soft:#6b5346;--red:#a01c1c;--cream:#f7f3ea;--line:#e4d9c4}
@@ -29,6 +29,7 @@ h1{font-size:clamp(30px,4.4vw,44px)}
 #sug li{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;cursor:pointer}#sug li[aria-selected=true],#sug li:hover{background:var(--cream)}#sug span{color:var(--soft)}
 </style>
 <header><div class="w"><div class="top"><h1 data-t="h1"></h1><div class="lang"><button id="fr">Français</button><button id="de">Deutsch</button></div></div>
+<p data-t="sub" style="margin:8px 0 0;font-size:20px"></p>
 <div class="s"><label for="q" data-t="lab"></label><input id="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list"><ul id="sug" role="listbox"></ul></div></div></header>
 <style>
 #lat .w{padding-top:16px}#lat .in{border:2px solid var(--red);border-radius:14px;padding:14px 22px 16px}
@@ -71,7 +72,7 @@ lugano:{la:'Aláno',c:'#e08a48',fr:'Diocèse de Lugano',de:'Bistum Lugano',seat:
 stmaurice:{la:'Alexándro',c:'#8b2e2e',fr:'Abbaye territoriale de Saint-Maurice',de:'Gebietsabtei Saint-Maurice',seat:['Saint-Maurice','Saint-Maurice'],cant:['Saint-Maurice, Mex, Vernayaz, Salvan, Finhaut (VS)','Saint-Maurice, Mex, Vernayaz, Salvan, Finhaut (VS)'],ev:['Mgr Alexandre Ineichen','Abt Alexandre Ineichen'],r:['Abbé de Saint-Maurice','Abt von Saint-Maurice'],u:'https://www.abbaye-stmaurice.ch'},
 einsiedeln:{la:'Urbáno',c:'#8b2e2e',fr:'Abbaye territoriale d’Einsiedeln',de:'Gebietsabtei Einsiedeln',seat:['Einsiedeln','Einsiedeln'],cant:['L’abbaye elle-même (SZ)','Das Kloster selbst (SZ)'],ev:['Père Abbé Urban Federer, O.S.B.','Abt Urban Federer OSB'],r:['Abbé d’Einsiedeln','Abt von Einsiedeln'],i:['La localité d’Einsiedeln, elle, dépend du diocèse de Coire.','Die Ortschaft Einsiedeln gehört zum Bistum Chur.'],u:'https://www.kloster-einsiedeln.ch'},
 annecy:{la:'Ivóne',c:'#7a8fb0',fr:'Diocèse d’Annecy (France)',de:'Bistum Annecy (Frankreich)',seat:['Annecy','Annecy'],cant:['En Suisse : seulement Saint-Gingolph (VS)','In der Schweiz: nur Saint-Gingolph (VS)'],ev:['Mgr Yves Le Saux','Bischof Yves Le Saux'],r:['Évêque d’Annecy','Bischof von Annecy'],u:'https://www.diocese-annecy.fr'}};
-const T={can:['Au Canon de la messe','Im Kanon der Messe'],omt:['s’omet','entfällt'],sin:['Si on le nomme malgré tout :','Falls man ihn dennoch nennt:'],h1:['Dans quel diocèse suis-je ?','In welchem Bistum bin ich?'],lab:['Lieu ou code postal','Ort oder Postleitzahl'],ph:['Par exemple : Wil, Lavey, 1950…','Zum Beispiel: Wil, Lavey, 1950…'],all:['Tous les diocèses et abbayes territoriales','Alle Bistümer und Gebietsabteien'],
+const T={can:['Au Canon de la messe','Im Kanon der Messe'],omt:['s’omet','entfällt'],sin:['Si on le nomme malgré tout :','Falls man ihn dennoch nennt:'],h1:['Quel évêque nommer au Canon ?','Welcher Bischof wird im Kanon genannt?'],sub:['Selon le lieu où vous célébrez la messe en Suisse','Je nach Ort, wo Sie in der Schweiz die Messe feiern'],lab:['Lieu ou code postal','Ort oder Postleitzahl'],ph:['Par exemple : Wil, Lavey, 1950…','Zum Beispiel: Wil, Lavey, 1950…'],all:['Tous les diocèses et abbayes territoriales','Alle Bistümer und Gebietsabteien'],
 chk:['Noms vérifiés le 25 décembre 2026.','Namen geprüft am 25. Dezember 2026.'],src:['Limites : communes 2026 (Office fédéral de la statistique, swisstopo). Armoiries : Wikimedia Commons (Sidonius, CC BY-SA 2.5 ; Abaddon1337, CC BY-SA 4.0 ; David Liuzzo ; Rka), recadrées.','Grenzen: Gemeinden 2026 (Bundesamt für Statistik, swisstopo). Wappen: Wikimedia Commons (Sidonius, CC BY-SA 2.5; Abaddon1337, CC BY-SA 4.0; David Liuzzo; Rka), zugeschnitten.'],
 seat:['Siège','Sitz'],terr:['Territoire','Gebiet'],site:['Site officiel','Offizielle Website'],none:['Aucun lieu trouvé','Kein Ort gefunden'],arm:['Armoiries à ajouter','Wappen folgt'],map:['Carte des diocèses de Suisse','Karte der Bistümer der Schweiz']};
 const AL={bale:'Basel',geneve:'Genève',genf:'Genève',coire:'Chur',soleure:'Solothurn',lucerne:'Luzern',berne:'Bern',zurich:'Zürich',sitten:'Sion',freiburg:'Fribourg',neuenburg:'Neuchâtel',delsberg:'Delémont',siders:'Sierre',bienne:'Biel/Bienne',biel:'Biel/Bienne',schaffhouse:'Schaffhausen',winterthour:'Winterthur',thoune:'Thun',zoug:'Zug',glaris:'Glarus',bellinzone:'Bellinzona',locarno:'Locarno',monthey:'Monthey',martinach:'Martigny',morat:'Murten',viege:'Visp',brigue:'Brig',loeche:'Leuk',montreux:'Montreux',vivis:'Vevey',peterlingen:'Payerne'};
@@ -92,7 +93,7 @@ sv.innerHTML=order.map(k=>`<path class="d" data-k="${k}" tabindex="0" role="butt
 +Object.entries(D.seats).map(([k,[x,y]])=>{const sm=k==='stmaurice'||k==='einsiedeln',h=sm?40:62,w=h*.84;return `<g class="s0" data-k="${k}" style="cursor:pointer">`+(A[k]?`<image href="${A[k]}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}"/>`:`<circle cx="${x}" cy="${y}" r="9" fill="#2b1d16"/><text x="${x+14}" y="${y+7}" font-size="22" font-weight="600" fill="#2b1d16">Lugano</text>`)+'</g>'}).join('')
 +'<g id="pin" pointer-events="none" visibility="hidden"><path d="M0 0C-5-13-14-20-14-30a14 14 0 0 1 28 0C14-20 5-13 0 0z" fill="#a01c1c" stroke="#fff" stroke-width="2.5"/><circle cy="-30" r="5" fill="#fff"/></g>';
 const draw=()=>{const o=now(sel),pl=cur;
-document.documentElement.lang=L?'de':'fr';document.title=L?'Bistümer der Schweiz':'Diocèses de Suisse';
+document.documentElement.lang=L?'de':'fr';document.title=T.h1[L];
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][L]);$('q').placeholder=T.ph[L];sv.setAttribute('aria-label',T.map[L]);
 $('fr').setAttribute('aria-pressed',!L);$('de').setAttribute('aria-pressed',!!L);
 sv.querySelectorAll('.d').forEach(e=>{e.classList.toggle('off',e.dataset.k!==sel&&sel!=='einsiedeln');e.setAttribute('aria-label',DIO[e.dataset.k][L?'de':'fr'])});
