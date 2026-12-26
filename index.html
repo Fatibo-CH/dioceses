@@ -26,11 +26,13 @@ h1{font-size:clamp(30px,4.4vw,44px)}
 #q{width:100%;height:52px;border:2px solid var(--red);border-radius:10px;background:#fff;padding:0 16px;font-size:19px}
 #sug{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:0;list-style:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px #2b1d1626;overflow:hidden}
 #sug:empty{display:none}
+.gq{display:flex;gap:8px}.gq #q{flex:1}#loc{display:flex;align-items:center;gap:8px;flex:none;height:52px;padding:0 16px;border:2px solid var(--red);border-radius:10px;background:#fff;color:var(--red);font-weight:600;white-space:nowrap}#loc:hover{background:var(--red);color:#fff}#loc:disabled{opacity:.6;cursor:wait}
+#geo{margin:10px 0 0;max-width:620px}#geo:empty{display:none}
 #sug li{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;cursor:pointer}#sug li[aria-selected=true],#sug li:hover{background:var(--cream)}#sug span{color:var(--soft)}
 </style>
 <header><div class="w"><div class="top"><h1 data-t="h1"></h1><div class="lang"><button id="fr">Français</button><button id="de">Deutsch</button></div></div>
 <p data-t="sub" style="margin:8px 0 0;font-size:20px"></p>
-<div class="s"><label for="q" data-t="lab"></label><input id="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list"><ul id="sug" role="listbox"></ul></div></div></header>
+<div class="s"><label for="q" data-t="lab"></label><div class="gq"><input id="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list"><button id="loc" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span data-t="loc"></span></button></div><ul id="sug" role="listbox"></ul></div><p id="geo" role="status"></p></div></header>
 <style>
 #lat .w{padding-top:16px}#lat .in{border:2px solid var(--red);border-radius:14px;padding:14px 22px 16px}
 #lat .ru{color:var(--red);font-weight:600}#lat .la{font:600 clamp(27px,4.6vw,46px)/1.15 "EB Garamond",Georgia,serif;margin:4px 0 0}
@@ -74,13 +76,21 @@ einsiedeln:{la:'Urbáno',c:'#8b2e2e',fr:'Abbaye territoriale d’Einsiedeln',de:
 annecy:{la:'Ivóne',c:'#7a8fb0',fr:'Diocèse d’Annecy (France)',de:'Bistum Annecy (Frankreich)',seat:['Annecy','Annecy'],cant:['En Suisse : seulement Saint-Gingolph (VS)','In der Schweiz: nur Saint-Gingolph (VS)'],ev:['Mgr Yves Le Saux','Bischof Yves Le Saux'],r:['Évêque d’Annecy','Bischof von Annecy'],u:'https://www.diocese-annecy.fr'}};
 const T={can:['Au Canon de la messe','Im Kanon der Messe'],omt:['s’omet','entfällt'],sin:['Si on le nomme malgré tout :','Falls man ihn dennoch nennt:'],h1:['Quel évêque nommer au Canon ?','Welcher Bischof wird im Kanon genannt?'],sub:['Selon le lieu où vous célébrez la messe en Suisse','Je nach Ort, wo Sie in der Schweiz die Messe feiern'],lab:['Lieu ou code postal','Ort oder Postleitzahl'],ph:['Par exemple : Wil, Lavey, 1950…','Zum Beispiel: Wil, Lavey, 1950…'],all:['Tous les diocèses et abbayes territoriales','Alle Bistümer und Gebietsabteien'],
 chk:['Noms vérifiés le 25 décembre 2026.','Namen geprüft am 25. Dezember 2026.'],src:['Limites : communes 2026 (Office fédéral de la statistique, swisstopo). Armoiries : Wikimedia Commons (Sidonius, CC BY-SA 2.5 ; Abaddon1337, CC BY-SA 4.0 ; David Liuzzo ; Rka), recadrées.','Grenzen: Gemeinden 2026 (Bundesamt für Statistik, swisstopo). Wappen: Wikimedia Commons (Sidonius, CC BY-SA 2.5; Abaddon1337, CC BY-SA 4.0; David Liuzzo; Rka), zugeschnitten.'],
-seat:['Siège','Sitz'],terr:['Territoire','Gebiet'],site:['Site officiel','Offizielle Website'],none:['Aucun lieu trouvé','Kein Ort gefunden'],arm:['Armoiries à ajouter','Wappen folgt'],map:['Carte des diocèses de Suisse','Karte der Bistümer der Schweiz']};
+seat:['Siège','Sitz'],terr:['Territoire','Gebiet'],site:['Site officiel','Offizielle Website'],none:['Aucun lieu trouvé','Kein Ort gefunden'],arm:['Armoiries à ajouter','Wappen folgt'],map:['Carte des diocèses de Suisse','Karte der Bistümer der Schweiz'],
+loc:['Ma position','Mein Standort'],
+gs:['Recherche de votre position…','Ihr Standort wird gesucht …'],
+gf:['Position trouvée :','Standort gefunden:'],
+ga:[k=>`Position approximative (à ${k} km près), à vérifier : au besoin, tapez le lieu.`,k=>`Ungefährer Standort (auf ${k} km genau), bitte prüfen: Geben Sie nötigenfalls den Ort ein.`],
+gl:['Vous êtes près de la limite avec :','Sie sind nahe der Grenze zu:'],gv:['Vérifiez le lieu.','Bitte prüfen Sie den Ort.'],
+go:['Vous semblez être hors de Suisse. Tapez le lieu de la messe.','Sie scheinen ausserhalb der Schweiz zu sein. Geben Sie den Ort der Messe ein.'],
+gd:['La position n’est pas autorisée dans ce navigateur. Tapez le lieu ou touchez la carte.','Der Standort ist in diesem Browser nicht erlaubt. Geben Sie den Ort ein oder tippen Sie auf die Karte.'],
+ge:['Position introuvable. Tapez le lieu ou touchez la carte.','Standort nicht gefunden. Geben Sie den Ort ein oder tippen Sie auf die Karte.']};
 const AL={bale:'Basel',geneve:'Genève',genf:'Genève',coire:'Chur',soleure:'Solothurn',lucerne:'Luzern',berne:'Bern',zurich:'Zürich',sitten:'Sion',freiburg:'Fribourg',neuenburg:'Neuchâtel',delsberg:'Delémont',siders:'Sierre',bienne:'Biel/Bienne',biel:'Biel/Bienne',schaffhouse:'Schaffhausen',winterthour:'Winterthur',thoune:'Thun',zoug:'Zug',glaris:'Glarus',bellinzone:'Bellinzona',locarno:'Locarno',monthey:'Monthey',martinach:'Martigny',morat:'Murten',viege:'Visp',brigue:'Brig',loeche:'Leuk',montreux:'Montreux',vivis:'Vevey',peterlingen:'Payerne'};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(saint|sankt|san)\b/g,'st').replace(/[^a-z0-9]+/g,' ').trim();
 const P=D.places.map(p=>({n:p[0],z:p[1],k:p[2],x:p[3],y:p[4],d:p[5],s:norm(p[0])}));
 {const r=P.find(p=>p.n==='Riddes');P.push({...r,n:'Écône (Riddes)',s:'econe riddes'})}
-let L=0,cur=null,sel='stgall',hits=[],hi=0;
+let geo=null,used=false,L=0,cur=null,sel='stgall',hits=[],hi=0;
 try{var _p=new URLSearchParams(location.search),_l=_p.get('lang')||_p.get('l');if(_l){L=/de|all|ted|dt/i.test(_l)?1:0}else{L=localStorage.getItem('dio-l')==='1'?1:0}}catch(e){}
 const pick=v=>Array.isArray(v)?v[L]:v;
 const day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -92,7 +102,7 @@ sv.innerHTML=order.map(k=>`<path class="d" data-k="${k}" tabindex="0" role="butt
 +`<g pointer-events="none"><path d="${D.cant}" fill="none" stroke="#fff" stroke-width="1.1"/><path d="${D.lakes}" fill="#cfe4ee"/></g>`
 +Object.entries(D.seats).map(([k,[x,y]])=>{const sm=k==='stmaurice'||k==='einsiedeln',h=sm?40:62,w=h*.84;return `<g class="s0" data-k="${k}" style="cursor:pointer">`+(A[k]?`<image href="${A[k]}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}"/>`:`<circle cx="${x}" cy="${y}" r="9" fill="#2b1d16"/><text x="${x+14}" y="${y+7}" font-size="22" font-weight="600" fill="#2b1d16">Lugano</text>`)+'</g>'}).join('')
 +'<g id="pin" pointer-events="none" visibility="hidden"><path d="M0 0C-5-13-14-20-14-30a14 14 0 0 1 28 0C14-20 5-13 0 0z" fill="#a01c1c" stroke="#fff" stroke-width="2.5"/><circle cy="-30" r="5" fill="#fff"/></g>';
-const draw=()=>{const o=now(sel),pl=cur;
+const draw=()=>{const o=now(sel),pl=cur;$('geo').innerHTML=geo?geo():'';
 document.documentElement.lang=L?'de':'fr';document.title=T.h1[L];
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][L]);$('q').placeholder=T.ph[L];sv.setAttribute('aria-label',T.map[L]);
 $('fr').setAttribute('aria-pressed',!L);$('de').setAttribute('aria-pressed',!!L);
@@ -104,7 +114,7 @@ $('card').innerHTML=`<div class="a">${arm(sel)}<div>${pl?`<span class="l">${esc(
 +(o.n?`<p class="nx">${o.n[L]}</p>`:'')+(o.i?`<p>${o.i[L]}</p>`:'')+extra.map(t=>`<p>${t}</p>`).join('')
 +`<p><b>${T.seat[L]}${L?':':' :'}</b> ${o.seat[L]}<br><b>${T.terr[L]}${L?':':' :'}</b> ${pick(o.cant)}</p><p><a href="${o.u}" target="_blank" rel="noopener">${T.site[L]}</a></p>`;
 $('g').innerHTML=['bale','coire','lgf','lugano','stgall','sion','stmaurice','einsiedeln','annecy'].map(k=>{const q=now(k);return `<button data-k="${k}">${arm(k)}<span><h3>${q[L?'de':'fr']}</h3><b>${q.ev[L]}</b><small>${q.r[L]}</small><small class="gl" lang="la">${q.om?'(<i>'+q.la+'</i>)':'<i>'+q.la+'</i>'}</small><small>${pick(q.cant)}</small></span></button>`}).join('')};
-const go=p=>{cur=p;sel=p.d;$('q').value=p.n;close();draw()},goD=k=>{cur=null;sel=k;$('q').value='';close();draw()};
+const go=p=>{geo=null;cur=p;sel=p.d;$('q').value=p.n;close();draw()},goD=k=>{geo=null;cur=null;sel=k;$('q').value='';close();draw()};
 const find=t=>{const s=norm(t);if(!s)return[];if(/^\d+$/.test(s))return P.filter(p=>p.z.some(z=>z.startsWith(s))).slice(0,8);
 const al=Object.keys(AL).filter(a=>s.length>2&&a.startsWith(s)).map(a=>AL[a]);
 return P.map(p=>({p,v:al.includes(p.n)?0:p.s===s?1:p.s.startsWith(s)?2+p.s.length/100:(' '+p.s).includes(' '+s)?4+p.s.length/100:9})).filter(x=>x.v<9).sort((a,b)=>a.v-b.v||(b.p.n+b.p.k==='WilSG')-(a.p.n+a.p.k==='WilSG')).slice(0,8).map(x=>x.p)};
@@ -118,6 +128,22 @@ $('q').addEventListener('blur',close);
 sv.addEventListener('click',e=>{const s=e.target.closest('.s0');if(s)return goD(s.dataset.k);const d=e.target.closest('.d');if(!d)return;const m=sv.getScreenCTM().inverse(),x=e.clientX*m.a+m.e,y=e.clientY*m.d+m.f;let b=null,bd=1e9;for(const p of P)if(p.d===d.dataset.k){const r=(p.x-x)**2+(p.y-y)**2;if(r<bd){bd=r;b=p}}go(b)});
 sv.addEventListener('keydown',e=>{const d=e.target.closest('.d');if(d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();goD(d.dataset.k)}});
 $('g').addEventListener('click',e=>{const b=e.target.closest('button');if(b){goD(b.dataset.k);$('lat').scrollIntoView({block:'start'})}});
+// ── « Ma position » : calcul sur l'appareil, rien n'est enregistré ni envoyé par cette page. 1 unité de la carte = env. 0,354 km.
+const KM=.354,BAD=/^(Zürich|Genève|Lausanne|Basel|Bern|Luzern|Winterthur) .|PostFinance| PF$| UBS$|Swisscom|Sonderdienste|Fächer|Paketzentrum| Dist |Verwaltung| K AG$| PZ$|Weihnachten|Einkaufszentrum| \d+$/;
+const inP=(e,x,y)=>{const q=sv.createSVGPoint();q.x=x;q.y=y;return e.isPointInFill(q)};
+const dioAt=(x,y)=>{for(const e of sv.querySelectorAll('.d'))if(inP(e,x,y))return e.dataset.k;return null};
+const near=(x,y,k)=>{let b=null,bd=1e9;for(const p of P)if((!k||p.d===k)&&!BAD.test(p.n)){const r=(p.x-x)**2+(p.y-y)**2;if(r<bd){bd=r;b=p}}return[b,Math.sqrt(bd)*KM]};
+const place=(la,lo,acc)=>{const x=500+(lo-8.22406)*215.2,y=328+(46.813205-la)*313.7,km=Math.max(acc/1000,.4),R=Math.min(km,30)/KM,seen=new Set();
+for(const f of [.35,.7,1])for(let i=0;i<24;i++){const k=dioAt(x+R*f*Math.cos(i*Math.PI/12),y+R*f*Math.sin(i*Math.PI/12));if(k)seen.add(k)}
+let k=dioAt(x,y);const[b,d]=near(x,y,k);if(!k){if(!seen.size&&!inP(sv.querySelector('g path:last-child'),x,y)||d>8){geo=()=>T.go[L];draw();return}k=b.d}
+seen.delete(k);const far=km>=2?Math.round(km):0;go({...b,x,y});
+geo=()=>`<b>${T.gf[L]} ${esc(b.n)} (${b.k}).</b>`+(far?' '+T.ga[L](far):'')+(seen.size?` ${T.gl[L]} <b>${[...seen].map(s=>DIO[s][L?'de':'fr']).join(', ')}</b>.`+(far?'':' '+T.gv[L]):'');draw()};
+const locate=auto=>{if(!navigator.geolocation){if(!auto){geo=()=>T.ge[L];draw()}return}
+$('loc').disabled=true;if(!auto){geo=()=>T.gs[L];draw()}
+navigator.geolocation.getCurrentPosition(p=>{$('loc').disabled=false;if(auto&&used)return;place(p.coords.latitude,p.coords.longitude,p.coords.accuracy)},e=>{$('loc').disabled=false;if(auto)return;geo=()=>e.code===1?T.gd[L]:T.ge[L];draw()},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
+$('loc').addEventListener('click',()=>locate(false));
+for(const ev of ['input','pointerdown','keydown'])document.addEventListener(ev,e=>{if(!e.target.closest||!e.target.closest('.lang'))used=true},true);
 const lang=v=>{L=v;try{localStorage.setItem('dio-l',v)}catch(e){}draw()};$('fr').onclick=()=>lang(0);$('de').onclick=()=>lang(1);
 go(P.find(p=>p.z.includes('9500')));
+if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(s=>{if(s.state==='granted')locate(true)}).catch(()=>{});
 }</script></body></html>
